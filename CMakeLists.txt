@@ -6,7 +6,7 @@ if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
 endif()
 
 set(VCPKG_TARGET_TRIPLET "x64-windows-static-md" CACHE STRING "")
-set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL" CACHE STRING "")
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "")
 
 project(
 	FPCameraSettle
@@ -83,7 +83,7 @@ if(MSVC)
 	target_compile_options(${PROJECT_NAME} PRIVATE
 		/sdl
 		/utf-8
-		/Zi
+		/Z7
 		/permissive-
 		/Zc:preprocessor
 		/EHsc
