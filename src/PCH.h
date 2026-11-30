@@ -32,3 +32,13 @@ using namespace std::literals;
 namespace logger = SKSE::log;
 namespace stl = SKSE::stl;
 
+
+// CommonLibSSE-NG no longer exposes the engine notification helper.
+namespace RE {
+	inline void DebugNotification(const char* message, const char* sound = nullptr, bool cancelIfQueued = true)
+	{
+		using fn_t = void(const char*, const char*, bool);
+		static REL::Relocation<fn_t> fn{ REL::ID(52933) };
+		fn(message, sound, cancelIfQueued);
+	}
+}

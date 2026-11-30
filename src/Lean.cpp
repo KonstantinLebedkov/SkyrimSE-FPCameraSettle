@@ -298,15 +298,14 @@ namespace Lean
 		pickData.rayInput.from = RE::hkVector4(a_from.x * scale, a_from.y * scale, a_from.z * scale, 0.0f);
 		pickData.rayInput.to = RE::hkVector4(a_to.x * scale, a_to.y * scale, a_to.z * scale, 0.0f);
 		pickData.rayInput.enableShapeCollectionFilter = false;
-		pickData.rayInput.filterInfo =
+		pickData.rayInput.filterInfo.filter =
 			RE::bhkCollisionFilter::GetSingleton()->GetNewSystemGroup() << 16 |
 			static_cast<std::uint32_t>(RE::COL_LAYER::kLOS);
 
 		if (a_world->PickObject(pickData) && pickData.rayOutput.HasHit()) {
 			// Filter out actors
 			if (pickData.rayOutput.rootCollidable) {
-				auto layer = static_cast<RE::COL_LAYER>(
-					pickData.rayOutput.rootCollidable->broadPhaseHandle.collisionFilterInfo & 0x7F);
+				auto layer = pickData.rayOutput.rootCollidable->broadPhaseHandle.collisionFilterInfo.GetCollisionLayer();
 				if (layer == RE::COL_LAYER::kCharController ||
 					layer == RE::COL_LAYER::kBiped) {
 					return false;
@@ -612,7 +611,7 @@ namespace Lean
 							pickData.rayInput.to = RE::hkVector4(
 								targetPoint.x * scale, targetPoint.y * scale, targetPoint.z * scale, 0.0f);
 							pickData.rayInput.enableShapeCollectionFilter = false;
-							pickData.rayInput.filterInfo =
+							pickData.rayInput.filterInfo.filter =
 								RE::bhkCollisionFilter::GetSingleton()->GetNewSystemGroup() << 16 |
 								static_cast<std::uint32_t>(RE::COL_LAYER::kLOS);
 

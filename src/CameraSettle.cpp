@@ -1419,7 +1419,7 @@ namespace CameraSettle
 		}
 		
 		if (!baseFovReady) {
-			baseFov = camera->worldFOV - currentFovPunchOffset;
+			baseFov = camera->GetRuntimeData2().worldFOV - currentFovPunchOffset;
 			baseFovReady = true;
 		}
 		
@@ -2015,18 +2015,18 @@ namespace CameraSettle
 			float fallFovOffset = fallMgr->GetFovOffset();
 			float totalFovOffset = currentFovOffset + currentFovPunchOffset + fallFovOffset;
 
-			float prevWorldFov = a_camera->worldFOV;
+			float prevWorldFov = a_camera->GetRuntimeData2().worldFOV;
 
 			if (std::abs(totalFovOffset) > 0.001f) {
-				a_camera->worldFOV = dynamicBase + totalFovOffset;
+				a_camera->GetRuntimeData2().worldFOV = dynamicBase + totalFovOffset;
 				lastAppliedFovOffset = totalFovOffset;
 			} else {
-				a_camera->worldFOV = dynamicBase;
+				a_camera->GetRuntimeData2().worldFOV = dynamicBase;
 				lastAppliedFovOffset = 0.0f;
 			}
 
 			if (Settings::GetSingleton()->debugLogging) {
-				float finalFov = a_camera->worldFOV;
+				float finalFov = a_camera->GetRuntimeData2().worldFOV;
 				float fovDelta = std::abs(finalFov - prevWorldFov);
 				bool hasOffset = std::abs(totalFovOffset) > 0.001f;
 				if (fovDelta > 0.05f || (hasOffset && debugFrameCounter % 15 == 0)) {
@@ -2252,7 +2252,7 @@ namespace CameraSettle
 		if (std::abs(lastAppliedFovOffset) > 0.001f) {
 			auto* camera = RE::PlayerCamera::GetSingleton();
 			if (camera) {
-				camera->worldFOV -= lastAppliedFovOffset;
+				camera->GetRuntimeData2().worldFOV -= lastAppliedFovOffset;
 			}
 		}
 		lastAppliedFovOffset = 0.0f;
@@ -2365,15 +2365,15 @@ namespace CameraSettle
 				if (playerCamera && playerCamera == a_camera) {
 					float prevApplied = manager->lastAppliedFovOffset;
 					if (std::abs(prevApplied) > 0.001f) {
-						playerCamera->worldFOV -= prevApplied;
+						playerCamera->GetRuntimeData2().worldFOV -= prevApplied;
 					}
-					stripped = playerCamera->worldFOV;
+					stripped = playerCamera->GetRuntimeData2().worldFOV;
 				}
 
 				_originalCameraUpdate(a_camera);
 				
 				if (playerCamera && playerCamera == a_camera) {
-					float afterChain = playerCamera->worldFOV;
+					float afterChain = playerCamera->GetRuntimeData2().worldFOV;
 					// If the chain wrote a new value, use it; otherwise use the stripped value
 					if (std::abs(afterChain - stripped) > 0.001f) {
 						manager->dynamicBaseFov = afterChain;
@@ -2551,4 +2551,5 @@ namespace CameraSettle
 		logger::info("[FPCameraSettle] Camera settle system installed");
 	}
 }
+
 
