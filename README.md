@@ -1,5 +1,7 @@
 # FP Camera Settle
 
+> **Unofficial Skyrim 1.7.104 source update.** This fork contains the port of the SKSE plugin. See [UNOFFICIAL_UPDATE.md](UNOFFICIAL_UPDATE.md) for the required CommonLibSSE-NG 8.1.0 checkout, scope, and version notes. The original mod is by TheShinyHaxorus / DCC Studios; see [CREDITS.md](CREDITS.md). The public package version 1.0.5 is planned separately from this source snapshot.
+
 Adds first-person camera inertia/settle effects to Skyrim Special Edition. The camera responds to player actions with spring-based physics, creating a more dynamic and immersive first-person experience.
 
 ## Features
